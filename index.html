@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101d36">
+  <meta name="description" content="Демонстрация системы анализа конкурентов: поиск, карты, рекламные креативы и отчёты. Все данные вымышлены.">
+  <title>Адель — исследование рынка</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="scenery" aria-hidden="true"><div class="horizon"></div><div class="skyline"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Адель, обзор"><span class="brand-symbol">a.</span><span>адель<small>MARKET INTELLIGENCE</small></span></a>
+    <nav aria-label="Разделы системы" id="navigation">
+      <button type="button" data-screen="overview" aria-pressed="true">Обзор</button>
+      <button type="button" data-screen="search" aria-pressed="false">Поиск</button>
+      <button type="button" data-screen="maps" aria-pressed="false">Карты</button>
+      <button type="button" data-screen="creatives" aria-pressed="false">Креативы</button>
+      <button type="button" data-screen="agent" aria-pressed="false">Агент</button>
+      <button type="button" data-screen="report" aria-pressed="false">Отчёт</button>
+    </nav>
+    <button class="avatar" id="about-button" type="button" aria-label="О демонстрации">A</button>
+  </header>
+  <div class="demo-banner"><span class="demo-label">ДЕМО</span><span>Вымышленные компании, позиции и объявления. Подключений к реальным площадкам нет.</span></div>
+  <div class="workspace">
+    <button type="button" class="mobile-filter-toggle glass" id="toggle-filters" aria-expanded="false" aria-controls="research-filters"><span>Фильтры исследования</span><span>Показать</span></button>
+    <aside class="sidebar glass" id="research-filters" aria-label="Параметры исследования">
+      <div class="sidebar-title"><span>Параметры</span><button type="button" id="reset-filters">Сбросить</button></div>
+      <div class="project-card"><span class="eyebrow">ПЕРВЫЙ ПРОЕКТ</span><h2>Косметология</h2><p>Лазерные процедуры · Дубай</p><span class="project-tag">Образец исследования</span></div>
+      <div class="filter-block"><label for="market-language">Язык продвижения</label><select id="market-language"><option value="all">Все языки</option><option value="RU">Русскоязычные · RU</option><option value="EN">Англоязычные · EN</option><option value="AR">Арабоязычные · AR</option></select><small>Одна компания может работать на нескольких языках.</small></div>
+      <div class="filter-block"><label for="query">Поисковый запрос</label><select id="query"><option value="ru-laser">лазерная косметология Дубай</option><option value="en-laser">laser facial Dubai</option><option value="en-skin">skin rejuvenation Dubai</option></select><small id="query-language">Язык запроса: русский</small></div>
+      <div class="filter-block"><label for="location">Точка проверки</label><select id="location"><option value="downtown">Downtown Dubai</option><option value="marina">Dubai Marina</option><option value="businessbay">Business Bay</option></select></div>
+      <div class="filter-block"><label for="device">Устройство</label><select id="device"><option value="mobile">Телефон</option><option value="desktop">Компьютер</option></select></div>
+      <div class="filter-block"><span class="field-label" id="engine-label">Поисковая система</span><div class="segmented" role="group" aria-labelledby="engine-label"><button type="button" data-engine="google" aria-pressed="true">Google</button><button type="button" data-engine="yandex" aria-pressed="false">Яндекс</button></div></div>
+      <div class="sidebar-note"><span class="eyebrow">КАК ЧИТАТЬ ДАННЫЕ</span><p>Поиск и карты — отдельные позиции. «Не найдено» означает отсутствие в выбранной глубине проверки.</p><button class="text-button" type="button" id="method-button">Что будет в рабочей версии</button></div>
+      <button type="button" class="primary mobile-apply-filters" id="apply-filters">Показать результаты</button>
+    </aside>
+    <main class="glass main-surface" id="main" aria-label="Результаты исследования">
+      <div class="page-heading"><div><span class="eyebrow" id="page-kicker">ИССЛЕДОВАНИЕ РЫНКА</span><h1 id="page-title">Конкуренты в одном поле зрения</h1><p id="page-description">Косметология · лазерные процедуры · Дубай</p></div><button type="button" class="primary" id="open-report">Открыть отчёт</button></div>
+      <div class="context-line" id="context-line"></div>
+      <div id="screen-content"></div>
+      <footer class="page-footer"><span>Демонстрационный срез · 07.12.2026</span><span>Факты, источники и гипотезы — отдельно</span></footer>
+    </main>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">Карточка конкурента</h2><button type="button" class="close-button" id="close-dialog" aria-label="Закрыть">×</button></div><div id="dialog-content"></div></dialog>
+  <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+</body>
+</html>

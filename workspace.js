@@ -14,7 +14,7 @@ function syncWorkspace(){
  for(const [id,key]of [['market-language','language'],['competitor-kind','kind'],['service','service'],['location',state.screen==='maps'?'mapLocation':'location'],['device','device']])$(id).value=state[key];
  const availableQueries=state.screen==='maps'?mapQueries:queries;
  $('query').innerHTML=Object.entries(availableQueries).map(([id,q])=>`<option value="${esc(id)}">${esc(q.text)}</option>`).join('');$('query').value=state.screen==='maps'?state.mapQuery:state.query;
- const isSearch=state.screen==='search'||state.screen==='maps';
+ const isSearch=(state.screen==='search'&&seoState.tab!=='topics')||state.screen==='maps';
  $('search-settings').hidden=!isSearch;$('service-settings').hidden=state.screen!=='overview';
  $('query-language').textContent=`Язык запроса: ${query().language}${query().delta===null?' · ещё не проверен':''}`;
  document.querySelectorAll('[data-engine]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.engine===state.engine)));
@@ -22,7 +22,7 @@ function syncWorkspace(){
 }
 function workspaceContext(){
  const common=['Дубай',state.language==='all'?'Все языки продвижения':`Язык продвижения: ${state.language}`,state.kind==='all'?'Косметологи и клиники':state.kind==='private'?'Частные косметологи':'Клиники'];
- const search=state.screen==='search'||state.screen==='maps';
+ const search=(state.screen==='search'&&seoState.tab!=='topics')||state.screen==='maps';
  return [...common,...(search?[state.screen==='maps'?engineName()+' Карты':engineName(),state.screen==='maps'?mapPoints[state.mapLocation].name:locations[state.location],state.device==='mobile'?'Телефон':'Компьютер']:[])].map(s=>`<span>${esc(s)}</span>`).join('');
 }
 function overviewStats(){const rows=filtered();return `<div class="stats overview-stats">${[[rows.length,'Конкурентов в выборке'],[rows.filter(c=>c.type==='Частный косметолог').length,'Частных косметологов'],[rows.filter(c=>c.type==='Клиника').length,'Клиник']].map(([n,label])=>`<div class="stat"><span class="stat-label">${label}</span><strong class="stat-value">${n}</strong></div>`).join('')}</div>`;}

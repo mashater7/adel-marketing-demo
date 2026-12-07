@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="./comparisons.js" defer></script>
   <script src="./workspace.js" defer></script>
+  <script src="./insights.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
     <nav aria-label="Разделы системы" id="navigation">
       <button type="button" data-screen="overview" aria-pressed="true">Обзор</button>
       <button type="button" data-screen="search" aria-pressed="false">Поиск</button>
-      <button type="button" data-screen="maps" aria-pressed="false">Карты</button>
+      <button type="button" data-screen="maps" aria-pressed="false">Карточки на картах</button>
       <button type="button" data-screen="creatives" aria-pressed="false">Контент и реклама</button>
       <button type="button" data-screen="agent" aria-pressed="false">Агент</button>
       <button type="button" data-screen="report" aria-pressed="false">Отчёт</button>
@@ -33,11 +34,11 @@
       <div class="project-card"><span class="eyebrow">ПЕРВЫЙ ПРОЕКТ</span><h2>Косметология</h2><p>Лазерные процедуры · Дубай</p><span class="project-tag">Образец исследования</span></div>
       <div class="filter-block"><label for="market-language">Язык продвижения</label><select id="market-language"><option value="all">Все языки</option><option value="RU">Русскоязычные · RU</option><option value="EN">Англоязычные · EN</option><option value="AR">Арабоязычные · AR</option></select><small>Одна компания может работать на нескольких языках.</small></div>
       <div class="filter-block"><label for="competitor-kind">Тип конкурента</label><select id="competitor-kind"><option value="all">Все конкуренты</option><option value="private">Частные косметологи</option><option value="clinic">Клиники</option></select></div>
-      <div class="filter-block" id="service-settings"><label for="service">Процедура для сравнения цен</label><select id="service"><option value="laser">Лазерная процедура · лицо</option><option value="care">Уходовая процедура · лицо</option><option value="consultation">Консультация</option></select><small>Демо-категории. Перед сбором цен согласуем точную процедуру и состав.</small></div>
+      <div class="filter-block" id="service-settings"><label for="service">Процедура для сравнения цен</label><select id="service"><option value="laser">Лазерная процедура · лицо</option><option value="care">Уходовая процедура · лицо</option><option value="consultation">Консультация</option></select><small>Демо-категории. Меняет только сравнение цен. На поиск, площадки и креативы не влияет.</small></div>
       <div id="search-settings" hidden>
-        <div class="filter-block"><label for="query">Запрос для проверки позиций</label><select id="query"></select><small id="query-language"></small></div>
         <div class="filter-block"><span class="field-label" id="engine-label">Поисковая система</span><div class="segmented" role="group" aria-labelledby="engine-label"><button type="button" data-engine="google" aria-pressed="true">Google</button><button type="button" data-engine="yandex" aria-pressed="false">Яндекс</button></div></div>
-        <details class="search-advanced"><summary>Место пользователя и устройство</summary><div class="filter-block"><label for="location">Откуда проверяем поиск</label><select id="location"><option value="dubai">Дубай · общий срез</option><option value="downtown">Downtown Dubai</option><option value="marina">Dubai Marina</option><option value="businessbay">Business Bay</option></select><small>Для местного поиска результаты зависят от расположения клиента. Район не ограничивает список конкурентов.</small></div><div class="filter-block"><label for="device">Устройство пользователя</label><select id="device"><option value="mobile">Телефон</option><option value="desktop">Компьютер</option></select></div></details>
+        <div class="filter-block"><label for="query">Запрос для проверки позиций</label><select id="query"></select><small id="query-language"></small></div>
+        <details class="search-advanced"><summary>Место пользователя и устройство</summary><div class="filter-block"><label for="location">Откуда проверяем поиск</label><select id="location"><option value="downtown">Downtown Dubai</option><option value="marina">Dubai Marina</option><option value="businessbay">Business Bay</option></select><small>Для местного поиска результаты зависят от расположения клиента. Район не ограничивает список конкурентов.</small></div><div class="filter-block"><label for="device">Устройство пользователя</label><select id="device"><option value="mobile">Телефон</option><option value="desktop">Компьютер</option></select></div></details>
         <div class="sidebar-note"><p>Это параметры только поисковых позиций и карт. На цены и соцсети они не влияют.</p></div>
       </div>
       <button type="button" class="primary mobile-apply-filters" id="apply-filters">Показать результаты</button>
